@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <div th:insert="links.html"></div>
+</head>
+<body>
+<div th:insert="nav.html"></div>
+<div class="container mt-2">
+
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-secondary btn-sm mt-2" data-bs-toggle="modal" data-bs-target="#addSt">
+        + ADD STUDENT
+    </button>
+
+    <!-- Modal -->
+    <div class="modal fade" id="addSt" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+         aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Добавление Студента</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="/add" method="post">
+                    <div class="modal-body">
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <label>FULL NAME:</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <input type="text" class="form-control" name="fullName">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <label>CITY:</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <input type="text" class="form-control" name="city">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <label>COUNTRY:</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <input type="text" class="form-control" name="country">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <label>GPA:</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <input type="text" class="form-control" name="gpa">
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <label>AGE:</label>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <input type="text" class="form-control" name="age">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="submit" class="btn btn-success">Add Student</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>FULL NAME</th>
+            <th>CITY</th>
+            <th>COUNTRY</th>
+            <th>GPA</th>
+            <th>AGE</th>
+            <th style="width: 8%">DETAILS</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="st: ${students}">
+            <td th:text="${st.id}"></td>
+            <td th:text="${st.fullName}"></td>
+            <td th:text="${st.city}"></td>
+            <td th:text="${st.country}"></td>
+            <td th:text="${st.gpa}"></td>
+            <td th:text="${st.age}"></td>
+            <td><a class="btn btn-secondary btn-sm">DETAILS</a></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
